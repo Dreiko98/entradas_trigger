@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  valencia-entradas-monitor:
+    build: .
+    container_name: valencia-entradas-monitor
+    restart: always
+    environment:
+      # Intervalo de chequeo en segundos (60 = 1 minuto)
+      - CHECK_INTERVAL=60
+      # Token del bot de Telegram (obtener de @BotFather)
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      # ID del chat de Telegram (obtener de @userinfobot)
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
