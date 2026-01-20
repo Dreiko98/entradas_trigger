@@ -1,6 +1,6 @@
-# 🦇 Monitor de Entradas Valencia CF
+# 🦇 Monitor Entradas Valencia CF vs Athletic Club 🦁
 
-Script que monitorea la página de entradas del Valencia CF y te avisa via Telegram cuando hay cambios.
+Monitor automático que detecta cuando aparecen las entradas del partido **Valencia CF vs Athletic Club de Bilbao** y te notifica por Telegram.
 
 ## 📋 Configuración de Telegram (5 minutos)
 
@@ -16,34 +16,44 @@ Script que monitorea la página de entradas del Valencia CF y te avisa via Teleg
 3. Te responderá con tu **ID** (un número como `123456789`)
 
 ### 3. Crear archivo .env
-En el servidor, crea el archivo `.env` con tus datos:
 ```bash
+cp .env.example .env
+```
+
+Edita `.env` con tus datos:
+```env
+CHECK_INTERVAL=60
 TELEGRAM_BOT_TOKEN=123456789:ABCdefGHIjklMNOpqrsTUVwxyz
 TELEGRAM_CHAT_ID=123456789
 ```
 
-## 🚀 Despliegue en el Servidor
+## 🚀 Ejecución Local (pruebas)
 
-### Paso 1: Copiar archivos al servidor
 ```bash
-scp -r ./* germanmallo@100.87.242.53:~/valencia-monitor/
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Ejecutar
+python monitor.py
 ```
 
-### Paso 2: Conectar al servidor
+## 🐳 Despliegue con Docker
+
+### Local:
 ```bash
-ssh germanmallo@100.87.242.53
-# Contraseña: 0301
+docker-compose up -d --build
 ```
 
-### Paso 3: Ir a la carpeta y crear .env
+### En servidor remoto:
 ```bash
+# 1. Copiar archivos
+scp -r ./* usuario@tu-servidor:~/valencia-monitor/
+
+# 2. Conectar y ejecutar
+ssh usuario@tu-servidor
 cd ~/valencia-monitor
-nano .env
-# Pegar las variables de Telegram y guardar (Ctrl+X, Y, Enter)
-```
-
-### Paso 4: Construir y ejecutar
-```bash
+cp .env.example .env
+nano .env  # Rellenar credenciales
 docker-compose up -d --build
 ```
 
@@ -61,22 +71,19 @@ docker-compose down
 
 # Reiniciar el monitor
 docker-compose restart
-
-# Reconstruir después de cambios
-docker-compose up -d --build
 ```
 
-## ⚙️ Configuración adicional
+## ⚙️ Configuración
 
-Puedes modificar el intervalo de chequeo en `docker-compose.yml`:
-- `CHECK_INTERVAL=30` - cada 30 segundos
-- `CHECK_INTERVAL=60` - cada 1 minuto (default)
+Puedes modificar el intervalo de chequeo en `.env`:
+- `CHECK_INTERVAL=30` - cada 30 segundos (más agresivo)
+- `CHECK_INTERVAL=60` - cada 1 minuto (recomendado)
 - `CHECK_INTERVAL=300` - cada 5 minutos
 
-## 🔔 Notificaciones que recibirás
+## 🔔 Notificaciones
 
 1. **Al iniciar**: Confirmación de que el monitor está activo
-2. **Cuando hay cambios**: Alerta inmediata con enlace a la página
+2. **Cuando detecta Athletic**: 🚨 Alerta inmediata con enlace directo a comprar
 
 ## ❓ Troubleshooting
 
@@ -85,5 +92,8 @@ Puedes modificar el intervalo de chequeo en `docker-compose.yml`:
 - Verifica que el token y chat_id sean correctos
 
 **Error de conexión:**
-- Comprueba que el servidor tiene acceso a internet
+- Comprueba que tienes acceso a internet
 - Verifica que Docker está corriendo: `sudo systemctl status docker`
+
+---
+**Amunt Valencia! 🦇**
